@@ -1,0 +1,166 @@
+@font-face {
+    font-family: 'Lalezar';
+    src: url('fonts/Lalezar-Regular.ttf');
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 60px 20px;
+    min-height: 100vh;
+    background-color: #1E1E1E;
+
+    display: flex;
+    justify-content: center;
+}
+
+main {
+    width: 100%;
+    max-width: 1160px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin: 0 0 40px;
+
+    font-family: 'Lalezar', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 96px;
+    line-height: 1;
+
+    color: #CECECE;
+    text-align: center;
+}
+
+#faq {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+#faq1,
+#faq2,
+#faq3,
+#faq4,
+#faq5,
+#faq6 {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    min-height: 90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 60px;
+
+    background: rgba(69, 69, 69, 0.2);
+    border: 1px solid #4F4F4F;
+    border-radius: 30px;
+    cursor: pointer;
+
+    transition: min-height 400ms ease, background 300ms ease, border-color 300ms ease;
+}
+
+#faq1:hover,
+#faq2:hover,
+#faq3:hover,
+#faq4:hover,
+#faq5:hover,
+#faq6:hover {
+    background: rgba(69, 69, 69, 0.35);
+    border-color: #6E6E6E;
+}
+
+#faq1::after,
+#faq2::after,
+#faq3::after,
+#faq4::after,
+#faq5::after,
+#faq6::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    right: 32px;
+    width: 14px;
+    height: 14px;
+    border-right: 2px solid #CECECE;
+    border-bottom: 2px solid #CECECE;
+    transform: rotate(45deg);
+    transition: transform 400ms ease;
+}
+
+#faq1.open::after,
+#faq2.open::after,
+#faq3.open::after,
+#faq4.open::after,
+#faq5.open::after,
+#faq6.open::after {
+    transform: rotate(-135deg);
+    top: 34px;
+}
+
+p {
+    max-width: 671px;
+    margin: 0;
+
+    font-family: 'Lalezar', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.2;
+
+    color: #FFFFFF;
+    text-align: center;
+}
+
+#faq1.open,
+#faq2.open,
+#faq3.open,
+#faq4.open,
+#faq5.open,
+#faq6.open {
+    min-height: 180px;
+}
+
+h3 {
+    font-family: 'Lalezar', sans-serif;
+    font-weight: 400;
+
+    color: #9E9E9E;
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: center;
+    max-width: 671px;
+
+    margin: 0;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+
+    transition: max-height 400ms ease, opacity 300ms ease, margin-top 400ms ease, transform 300ms ease;
+}
+
+#faq1.open h3,
+#faq2.open h3,
+#faq3.open h3,
+#faq4.open h3,
+#faq5.open h3,
+#faq6.open h3 {
+    max-height: 100px;
+    opacity: 1;
+    margin-top: 16px;
+    transform: translateY(0);
+}
